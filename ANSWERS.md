@@ -19,7 +19,8 @@ Actually: The page went blank and the Console showed "Unknown action: strat". Th
 P4: <your letter>, because <your reason>
 Actually: The points stayed 0 / 120. The wrong option I clicked turned red, the correct one (JSX that describes the UI) turned green, and the other two faded. The answer action only adds 10 points when the option matches question.answer.
 
-P5:
+P5: B, because the Next button isn't rendered yet when the click handler runs.
+Actually: The Console showed an error about null, and Next did not get focus.
 P6:
 P7:
 P8:
