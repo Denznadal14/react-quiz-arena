@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { shuffle } from '../shuffle.js'
 
 function optionClass(i, answer, correct) {
   if (answer === null)
@@ -8,7 +9,14 @@ function optionClass(i, answer, correct) {
   return 'border-stone-200 opacity-50'
 }
 
-function Question({ question, answer, isLast, dispatch }) {
+function Question({
+  question,
+  answer,
+  isLast,
+  hidden,
+  usedFifty,
+  dispatch,
+}) {
   const nextRef = useRef(null)
 
   useEffect(() => {
@@ -20,13 +28,23 @@ function Question({ question, answer, isLast, dispatch }) {
       if (answer !== null) return
       const n = Number(e.key)
       if (n >= 1 && n <= question.options.length) {
+        if (hidden.includes(n - 1)) return
         dispatch({ type: 'answer', option: n - 1 })
       }
     }
 
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [answer, question, dispatch])
+  }, [answer, question, hidden, dispatch])
+
+  function useFifty() {
+    const wrong = []
+    for (let i = 0; i < question.options.length; i++) {
+      if (i !== question.answer) wrong.push(i)
+    }
+    const toHide = shuffle(wrong).slice(0, 2)
+    dispatch({ type: 'fifty', hidden: toHide })
+  }
 
   let nextLabel = 'Next'
   if (isLast) nextLabel = 'Finish'
@@ -38,22 +56,36 @@ function Question({ question, answer, isLast, dispatch }) {
       </p>
       <h2 className="mb-5 text-xl font-semibold">{question.question}</h2>
       <div className="flex flex-col gap-3">
-        {question.options.map((option, i) => (
-          <button
-            key={option}
-            type="button"
-            disabled={answer !== null}
-            onClick={() => dispatch({ type: 'answer', option: i })}
-            className={
-              'rounded-lg border-2 px-4 py-3 text-left ' +
-              optionClass(i, answer, question.answer)
-            }
-          >
-            <span className="mr-2 font-semibold text-stone-400">{i + 1}.</span>
-            {option}
-          </button>
-        ))}
+        {question.options.map((option, i) => {
+          if (hidden.includes(i)) return null
+          return (
+            <button
+              key={option}
+              type="button"
+              disabled={answer !== null}
+              onClick={() => dispatch({ type: 'answer', option: i })}
+              className={
+                'rounded-lg border-2 px-4 py-3 text-left ' +
+                optionClass(i, answer, question.answer)
+              }
+            >
+              <span className="mr-2 font-semibold text-stone-400">
+                {i + 1}.
+              </span>
+              {option}
+            </button>
+          )
+        })}
       </div>
+      {answer === null && !usedFifty && (
+        <button
+          type="button"
+          onClick={useFifty}
+          className="mt-4 cursor-pointer rounded-lg border-2 border-[#8B1C2C] px-4 py-2 font-semibold text-[#8B1C2C] hover:bg-[#F8EDEF]"
+        >
+          Use 50/50
+        </button>
+      )}
       {answer !== null && (
         <button
           ref={nextRef}

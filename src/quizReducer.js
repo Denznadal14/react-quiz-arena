@@ -5,6 +5,8 @@ export const initialState = {
   answer: null,
   points: 0,
   secondsLeft: 0,
+  usedFifty: false,
+  hidden: [],
 }
 
 export function quizReducer(state, action) {
@@ -21,6 +23,8 @@ export function quizReducer(state, action) {
         index: 0,
         answer: null,
         points: 0,
+        usedFifty: false,
+        hidden: [],
         secondsLeft: action.questions.length * action.secondsPerQuestion,
       }
     case 'answer': {
@@ -29,11 +33,13 @@ export function quizReducer(state, action) {
       if (action.option === question.answer) points = points + 10
       return { ...state, answer: action.option, points }
     }
+    case 'fifty':
+      return { ...state, usedFifty: true, hidden: action.hidden }
     case 'next':
       if (state.index + 1 === state.questions.length) {
         return { ...state, status: 'finished' }
       }
-      return { ...state, index: state.index + 1, answer: null }
+      return { ...state, index: state.index + 1, answer: null, hidden: [] }
     case 'tick':
       if (state.secondsLeft <= 1) {
         return { ...state, secondsLeft: 0, status: 'finished' }
