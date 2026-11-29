@@ -40,8 +40,8 @@ Actually: The page went blank and the Console said it cannot destructure difficu
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
 
-Bug 1:
-Bug 2:
-Bug 3:
-Bug 4:
-Bug 5:
+Bug 1: The page was blank and the Console showed too many re-renders. onClick={giveBonus()} calls the function while rendering, which sets state and triggers another render in an endless loop. I changed it to onClick={giveBonus} so React calls it only when clicked.
+Bug 2: The name box lost focus after every letter. NameField was defined inside PlayerCard, so each render created a new component type and React replaced the input with a new one. I moved the input directly into the JSX so the same input stays mounted.
+Bug 3: Bonus +5 XP added only 1. Every setXp(xp + 1) call read the same xp from that render, so all five set the same value. I used the updater form setXp((x) => x + 1) so each call builds on the latest value.
+Bug 4: A new badge did not appear until something else rendered. badges.push changed the existing array and setBadges(badges) passed the same array, so React saw no change. I now call setBadges([...badges, newBadge]) with a new array.
+Bug 5: A lone 0 showed before the first badge. badges.length && <ul> evaluates to 0 when the array is empty, and React renders the number 0. I changed it to badges.length > 0 so the condition is a real boolean.
