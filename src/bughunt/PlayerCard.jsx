@@ -7,7 +7,7 @@ function PlayerCard() {
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
-      setXp(xp + 1)
+      setXp((x) => x + 1)
     }
   }
 
