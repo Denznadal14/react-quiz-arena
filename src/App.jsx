@@ -49,13 +49,13 @@ function App() {
           <Header />
           <PlayerCard />
           {status === 'loading' && <Message text="Loading questions..." />}
-          {status === 'loading' && <Message text="Loading questions..." />}
           {status === 'error' && (
             <Message text="Could not load the questions." />
           )}
           {status === 'ready' && (
             <StartScreen
               count={questions.length}
+              questions={questions}
               scores={scores}
               dispatch={dispatch}
             />
