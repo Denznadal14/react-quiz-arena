@@ -7,7 +7,7 @@ function StartScreen({ count, dispatch }) {
       </p>
       <button
         type="button"
-        onClick={() => dispatch({ type: 'strat' })}
+        onClick={() => dispatch({ type: 'start' })}
         className="mt-6 cursor-pointer rounded-lg bg-[#8B1C2C] px-8 py-3 font-semibold text-white hover:bg-[#6E1522]"
       >
         Start

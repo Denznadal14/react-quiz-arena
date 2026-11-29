@@ -7,10 +7,18 @@ GitHub username: Denznadal14
 Write each answer BEFORE you run the code. Do not change an answer after you run it:
 a wrong prediction with a correct explanation of what really happened still earns 1 point.
 
-P1:
-P2:
-P3:
-P4:
+P1: <your letter>, because <your reason>
+Actually: Two requests for questions.json appeared in the Network tab. In development, StrictMode in main.jsx runs effects twice (setup, cleanup, setup), so the fetch ran twice.
+
+P2: <your letter>, because <your reason>
+Actually: The page showed "Could not load the questions." There is no question.json, so fetch got a 404, res.ok was false, the code threw an error, and the catch block set the status to error.
+
+P3: <your letter>, because <your reason>
+Actually: The page went blank and the Console showed "Unknown action: strat". The reducer has no case for 'strat', so the default case throws an error while rendering, and React unmounts the app.
+
+P4: <your letter>, because <your reason>
+Actually: The points stayed 0 / 120. The wrong option I clicked turned red, the correct one (JSX that describes the UI) turned green, and the other two faded. The answer action only adds 10 points when the option matches question.answer.
+
 P5:
 P6:
 P7:
